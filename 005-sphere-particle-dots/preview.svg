@@ -1,0 +1,15 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="#0b0d12"/>
+  <g fill="#6ee7ff">
+    <circle cx="300" cy="60" r="3"/>
+    <circle cx="240" cy="80" r="3.4"/><circle cx="360" cy="80" r="3.4"/>
+    <circle cx="200" cy="110" r="3.6"/><circle cx="300" cy="105" r="3.8"/><circle cx="400" cy="110" r="3.6"/>
+    <circle cx="170" cy="150" r="4"/><circle cx="250" cy="140" r="4.2"/><circle cx="350" cy="140" r="4.2"/><circle cx="430" cy="150" r="4"/>
+    <circle cx="150" cy="200" r="4.4" fill="#a78bfa"/><circle cx="230" cy="190" r="4.6"/><circle cx="300" cy="185" r="4.8"/><circle cx="370" cy="190" r="4.6"/><circle cx="450" cy="200" r="4.4" fill="#a78bfa"/>
+    <circle cx="170" cy="250" r="4"/><circle cx="250" cy="240" r="4.2"/><circle cx="350" cy="240" r="4.2"/><circle cx="430" cy="250" r="4"/>
+    <circle cx="200" cy="290" r="3.6"/><circle cx="300" cy="295" r="3.8"/><circle cx="400" cy="290" r="3.6"/>
+    <circle cx="240" cy="320" r="3.4"/><circle cx="360" cy="320" r="3.4"/>
+    <circle cx="300" cy="340" r="3"/>
+  </g>
+  <text x="300" y="380" text-anchor="middle" fill="#e6e8ee" fill-opacity="0.45" font-family="sans-serif" font-size="14" letter-spacing="2">SPHERE PARTICLE DOTS — SCROLL ASSEMBLE</text>
+</svg>

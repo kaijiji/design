@@ -1,0 +1,32 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="400" fill="#0b0d12"/>
+  <g>
+    <!-- scattered dots left -->
+    <circle cx="60" cy="90" r="3" fill="#6ee7ff" opacity="0.5"/>
+    <circle cx="110" cy="230" r="2.5" fill="#a78bfa" opacity="0.5"/>
+    <circle cx="40" cy="310" r="3" fill="#6ee7ff" opacity="0.5"/>
+    <circle cx="150" cy="60" r="2" fill="#a78bfa" opacity="0.5"/>
+    <circle cx="90" cy="360" r="3" fill="#6ee7ff" opacity="0.5"/>
+  </g>
+  <g fill="#e6e8ee">
+    <!-- assembled grid right -->
+    <g id="grid"></g>
+  </g>
+  <script><![CDATA[]]></script>
+  <g transform="translate(300,60)">
+    <!-- generated grid pattern statically below -->
+  </g>
+  <g fill="#e6e8ee">
+    <!-- 8 x 6 grid -->
+    <g transform="translate(330,90)">
+      <circle cx="0" cy="0" r="3"/><circle cx="34" cy="0" r="3"/><circle cx="68" cy="0" r="3"/><circle cx="102" cy="0" r="3"/><circle cx="136" cy="0" r="3"/><circle cx="170" cy="0" r="3"/>
+      <circle cx="0" cy="34" r="3"/><circle cx="34" cy="34" r="3"/><circle cx="68" cy="34" r="3"/><circle cx="102" cy="34" r="3"/><circle cx="136" cy="34" r="3"/><circle cx="170" cy="34" r="3"/>
+      <circle cx="0" cy="68" r="3"/><circle cx="34" cy="68" r="3"/><circle cx="68" cy="68" r="3"/><circle cx="102" cy="68" r="3"/><circle cx="136" cy="68" r="3"/><circle cx="170" cy="68" r="3"/>
+      <circle cx="0" cy="102" r="3"/><circle cx="34" cy="102" r="3"/><circle cx="68" cy="102" r="3"/><circle cx="102" cy="102" r="3"/><circle cx="136" cy="102" r="3"/><circle cx="170" cy="102" r="3"/>
+      <circle cx="0" cy="136" r="3"/><circle cx="34" cy="136" r="3"/><circle cx="68" cy="136" r="3"/><circle cx="102" cy="136" r="3"/><circle cx="136" cy="136" r="3"/><circle cx="170" cy="136" r="3"/>
+      <circle cx="0" cy="170" r="3"/><circle cx="34" cy="170" r="3"/><circle cx="68" cy="170" r="3"/><circle cx="102" cy="170" r="3"/><circle cx="136" cy="170" r="3"/><circle cx="170" cy="170" r="3"/>
+    </g>
+  </g>
+  <path d="M170 200 C 220 200, 260 200, 300 200" stroke="#6ee7ff" stroke-opacity="0.4" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+  <text x="300" y="370" text-anchor="middle" fill="#e6e8ee" fill-opacity="0.45" font-family="sans-serif" font-size="14" letter-spacing="2">DOT GRID WAVE — SCROLL ASSEMBLE</text>
+</svg>

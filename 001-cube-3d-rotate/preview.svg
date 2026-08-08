@@ -1,0 +1,23 @@
+<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0d12"/>
+      <stop offset="100%" stop-color="#151a24"/>
+    </linearGradient>
+    <linearGradient id="faceA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e2330"/>
+      <stop offset="100%" stop-color="#161a24"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg)"/>
+  <g transform="translate(300,210)" stroke="#6ee7ff" stroke-opacity="0.55" stroke-width="1.5">
+    <polygon points="0,-110 95,-55 95,55 0,110 -95,55 -95,-55" fill="url(#faceA)"/>
+    <polygon points="0,-110 95,-55 0,0 -95,-55" fill="#232a3a" fill-opacity="0.9"/>
+    <polygon points="95,-55 95,55 0,0" fill="#1a2030" fill-opacity="0.9"/>
+    <polygon points="0,110 -95,55 0,0" fill="#151b28" fill-opacity="0.9"/>
+    <line x1="0" y1="-110" x2="0" y2="0" stroke="#a78bfa" stroke-opacity="0.35"/>
+    <line x1="95" y1="-55" x2="0" y2="0" stroke="#a78bfa" stroke-opacity="0.35"/>
+    <line x1="-95" y1="-55" x2="0" y2="0" stroke="#a78bfa" stroke-opacity="0.35"/>
+  </g>
+  <text x="300" y="370" text-anchor="middle" fill="#e6e8ee" fill-opacity="0.45" font-family="sans-serif" font-size="14" letter-spacing="2">CUBE 3D ROTATE — SCROLL REVEAL</text>
+</svg>

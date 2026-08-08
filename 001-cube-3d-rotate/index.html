@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>001 - Cube 3D Rotate Scroll Reveal</title>
+<style>
+  :root{
+    --bg:#0b0d12;
+    --panel:#12151c;
+    --accent:#6ee7ff;
+    --accent2:#a78bfa;
+    --face:#161a24;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:var(--bg);color:#e6e8ee;font-family:"Hiragino Sans","Segoe UI",sans-serif;}
+  .spacer{height:70vh;display:flex;align-items:center;justify-content:center;opacity:.35;font-size:14px;letter-spacing:.08em;}
+  .stage{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    perspective:1200px;
+  }
+  .cube-wrap{
+    width:180px;height:180px;
+    position:relative;
+    transform-style:preserve-3d;
+    opacity:0;
+    transform:translateY(60px) scale(.7) rotateX(-15deg);
+    transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1.1s cubic-bezier(.16,1,.3,1);
+  }
+  .cube-wrap.is-visible{
+    opacity:1;
+    transform:translateY(0) scale(1) rotateX(-15deg);
+  }
+  .cube{
+    width:100%;height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    animation:spin 9s linear infinite;
+    animation-play-state:paused;
+  }
+  .cube-wrap.is-visible .cube{animation-play-state:running;}
+  .face{
+    position:absolute;
+    width:180px;height:180px;
+    background:linear-gradient(145deg,var(--face),#1e2330);
+    border:1px solid rgba(110,231,255,.35);
+    box-shadow:inset 0 0 30px rgba(110,231,255,.08);
+  }
+  .face::after{
+    content:"";
+    position:absolute;inset:14px;
+    border:1px solid rgba(167,139,250,.25);
+  }
+  .front { transform: translateZ(90px); }
+  .back  { transform: translateZ(-90px) rotateY(180deg); }
+  .right { transform: rotateY(90deg) translateZ(90px); }
+  .left  { transform: rotateY(-90deg) translateZ(90px); }
+  .top   { transform: rotateX(90deg) translateZ(90px); }
+  .bottom{ transform: rotateX(-90deg) translateZ(90px); }
+
+  @keyframes spin{
+    from{transform:rotateX(-15deg) rotateY(0deg);}
+    to{transform:rotateX(345deg) rotateY(360deg);}
+  }
+  .label{position:fixed;top:20px;left:20px;font-size:12px;opacity:.5;letter-spacing:.1em;}
+</style>
+</head>
+<body>
+  <div class="label">001 / cube-3d-rotate — スクロールで出現する立体キューブ</div>
+  <div class="spacer">↓ スクロールしてください ↓</div>
+  <div class="stage">
+    <div class="cube-wrap" id="cubeWrap">
+      <div class="cube">
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+      </div>
+    </div>
+  </div>
+  <div class="spacer">end</div>
+
+<script>
+  const target = document.getElementById('cubeWrap');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); }
+      else { e.target.classList.remove('is-visible'); }
+    });
+  }, {threshold:0.35});
+  io.observe(target);
+</script>
+</body>
+</html>

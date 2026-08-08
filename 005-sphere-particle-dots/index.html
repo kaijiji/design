@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>005 - Sphere Particle Dots Scroll Reveal</title>
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:#0b0d12;color:#e6e8ee;font-family:"Hiragino Sans","Segoe UI",sans-serif;}
+  .spacer{height:70vh;display:flex;align-items:center;justify-content:center;opacity:.35;font-size:14px;letter-spacing:.08em;}
+  .stage{height:100vh;display:flex;align-items:center;justify-content:center;}
+  canvas{display:block;}
+  .label{position:fixed;top:20px;left:20px;font-size:12px;opacity:.5;letter-spacing:.1em;}
+</style>
+</head>
+<body>
+  <div class="label">005 / sphere-particle-dots — ドットが集まる立体球</div>
+  <div class="spacer">↓ スクロールしてください ↓</div>
+  <div class="stage">
+    <canvas id="sphereCanvas" width="640" height="480"></canvas>
+  </div>
+  <div class="spacer">end</div>
+
+<script>
+const canvas = document.getElementById('sphereCanvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const CX = W/2, CY = H/2;
+const RADIUS = 150;
+const N = 260;
+
+function fibonacciSphere(n){
+  const pts = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for(let i=0;i<n;i++){
+    const y = 1 - (i / (n-1)) * 2;
+    const r = Math.sqrt(1 - y*y);
+    const theta = golden * i;
+    const x = Math.cos(theta) * r;
+    const z = Math.sin(theta) * r;
+    pts.push({x,y,z});
+  }
+  return pts;
+}
+
+const spherePts = fibonacciSphere(N);
+const particles = spherePts.map(p=>({
+  sx: p.x, sy: p.y, sz: p.z,
+  // scattered start position (random offscreen-ish)
+  scatterX: (Math.random()-0.5) * W * 1.6,
+  scatterY: (Math.random()-0.5) * H * 1.6,
+  scatterZ: (Math.random()-0.5) * 400
+}));
+
+let angle = 0;
+let progress = 0;
+let targetProgress = 0;
+
+function lerp(a,b,n){ return a+(b-a)*n; }
+
+function draw(){
+  progress = lerp(progress, targetProgress, 0.05);
+  angle += 0.006 * (0.3 + progress);
+
+  ctx.clearRect(0,0,W,H);
+
+  const cosA = Math.cos(angle), sinA = Math.sin(angle);
+
+  const projected = particles.map(p=>{
+    // sphere target position, rotated around Y
+    const tx = p.sx * RADIUS;
+    const ty = p.sy * RADIUS;
+    const tz = p.sz * RADIUS;
+    const rx = tx*cosA - tz*sinA;
+    const rz = tx*sinA + tz*cosA;
+
+    const x = lerp(p.scatterX, rx, progress);
+    const y = lerp(p.scatterY, ty, progress);
+    const z = lerp(p.scatterZ, rz, progress);
+
+    const scale = 300 / (300 + z + 300);
+    return {
+      x: CX + x*scale,
+      y: CY + y*scale,
+      z, scale
+    };
+  }).sort((a,b)=>a.z-b.z);
+
+  projected.forEach(p=>{
+    const depth = (p.z + RADIUS) / (RADIUS*2);
+    const size = 1 + depth*2.6;
+    const alpha = 0.25 + depth*0.65;
+    ctx.fillStyle = depth > 0.5
+      ? `rgba(110,231,255,${alpha})`
+      : `rgba(167,139,250,${alpha})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, size, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    targetProgress = e.isIntersecting ? 1 : 0;
+  });
+}, {threshold:0.3});
+io.observe(canvas);
+</script>
+</body>
+</html>
